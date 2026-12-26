@@ -1,6 +1,6 @@
 # Open-pit haulage training models
 
-Code for the paper "Mathematical Models of Training Periodicity, Personnel Qualification Structure and Technical Availability of Open-Pit Haulage" (R. Ergashev, M. Boltaeva, U. Yusupov).
+Code for the paper "Mathematical Models of Training Periodicity, Personnel Qualification Structure and Technical Availability of Open-Pit Haulage" (M. Boltaeva, U. Yusupov).
 
 - `models.py` prints the calculated values of Tables 2-6 and of the text, including a transition matrix, the search for the smallest subgroup sizes and the heterogeneity analysis.
 - `figures.py OUT_DIR` draws Figures 1-3.
