@@ -1,0 +1,113 @@
+Python 3.13.18 NumPy 2.5.3 SciPy 1.18.1
+
+== T_max/tau
+0.2 0.7 [0.166, 0.262, 0.351]
+0.2 0.8 [0.095, 0.154, 0.21]
+0.4 0.7 [0.262, 0.405, 0.531]
+0.4 0.8 [0.14, 0.223, 0.3]
+
+== steady state (T: k-, k+, mean, phi%)
+tau 3 kinf 0.4 Tmax 1.41
+   0.5 [  0.861   0.944   0.901 100.   ]
+   1 [  0.762   0.905   0.829 100.   ]
+   2 [ 0.633  0.853  0.731 61.829]
+   5 [ 0.474  0.789  0.59  15.653]
+   10 [0.413 0.765 0.506 5.901]
+   20 [0.4   0.76  0.454 2.742]
+tau 1 kinf 0.2 Tmax 0.307
+   0.25 [  0.743   0.897   0.817 100.   ]
+   0.5 [ 0.584  0.834  0.699 47.412]
+   1 [ 0.407  0.763  0.556 11.835]
+   2 [0.269 0.707 0.419 0.742]
+
+== decay times implied by published half-lives of 6.5, 11, 13 months
+6.5 months tau 0.78 kinf 0.4 Tmax,y 0.367 months 4.4 annual: [ 0.513  0.805  0.629 23.464]
+6.5 months tau 0.78 kinf 0.2 Tmax,y 0.24 months 2.9 annual: [0.35  0.74  0.505 6.027]
+11 months tau 1.32 kinf 0.4 Tmax,y 0.622 months 7.5 annual: [ 0.608  0.843  0.711 51.618]
+11 months tau 1.32 kinf 0.2 Tmax,y 0.407 months 4.9 annual: [ 0.477  0.791  0.615 22.108]
+13 months tau 1.56 kinf 0.4 Tmax,y 0.735 months 8.8 annual: [ 0.641  0.856  0.737 65.526]
+13 months tau 1.56 kinf 0.2 Tmax,y 0.481 months 5.8 annual: [ 0.521  0.808  0.649 30.65 ]
+
+== transitions
+k* = 0.75297
+0.64 a 0.010 b 0.436 rho 0.022 mean 1.02 pi1 97.8 pi5 0.0
+0.7 a 0.035 b 0.228 rho 0.156 mean 1.18 pi1 84.4 pi5 0.0
+0.72 a 0.053 b 0.171 rho 0.308 mean 1.43 pi1 69.4 pi5 0.6
+0.74 a 0.076 b 0.122 rho 0.623 mean 2.14 pi1 41.6 pi5 6.3
+0.753 a 0.096 b 0.096 rho 1.000 mean 3.00 pi1 20.0 pi5 20.0
+0.76 a 0.109 b 0.083 rho 1.300 mean 3.51 pi1 11.1 pi5 31.6
+0.78 a 0.151 b 0.054 rho 2.818 mean 4.48 pi1 1.0 pi5 64.9
+0.8 a 0.206 b 0.032 rho 6.412 mean 4.82 pi1 0.0 pi5 84.4
+0.85 a 0.405 b 0.006 rho 68.381 mean 4.99 pi1 0.0 pi5 98.5
+
+== neutral level by rules
+(20, 18, 13) 0.753
+(20, 17, 13) 0.725
+(20, 19, 13) 0.783
+(20, 18, 14) 0.776
+(40, 36, 26) 0.768
+(40, 34, 26) 0.74
+(40, 36, 28) 0.791
+
+== transients from p(0)=(1,0,0,0,0)
+0.76 {5: 1.47, 10: 1.82}
+0.8 {5: 1.98, 10: 2.85}
+0.85 {5: 3.0, 10: 4.39}
+0.9 {5: 4.24, 10: 4.98}
+
+P at k=0.76
+ [[0.891 0.109 0.    0.    0.   ]
+ [0.083 0.808 0.109 0.    0.   ]
+ [0.    0.083 0.808 0.109 0.   ]
+ [0.    0.    0.083 0.808 0.109]
+ [0.    0.    0.    0.083 0.917]]
+
+== calibration
+Central n_min 12 (11, 1, 0) ke 0.7621 CI 0.654-0.872 a 0.1124 rho 1.405 mean 3.65 pi1 9.0
+Southern n_min 77 (72, 4, 1) ke 0.7752 CI 0.730-0.814 a 0.1399 rho 2.332 mean 4.32 pi1 2.0
+Northern n_min 67 (64, 2, 1) ke 0.7918 CI 0.739-0.838 a 0.1820 rho 4.551 mean 4.72 pi1 0.2
+Kyzylkum n_min 44 (25, 18, 1) ke 0.6416 CI 0.598-0.683 a 0.0100 rho 0.023 mean 1.02 pi1 97.7
+Fisher Kyzylkum vs Central 0.03942
+Fisher Kyzylkum vs Southern 0.00000
+Fisher Kyzylkum vs Northern 0.00000
+
+== heterogeneity at fixed pass rate (sd: mean, a, b, a/b, mean level, pi1, pi5)
+Central 0 mu 0.762 a 0.112 b 0.080 ratio 1.41 mean 3.65 pi1 9.0 pi5 35.3
+Central 0.05 mu 0.779 a 0.183 b 0.080 ratio 2.29 mean 3.75 pi1 19.3 pi5 55.1
+Central 0.1 mu 0.826 a 0.415 b 0.080 ratio 5.18 mean 4.11 pi1 17.2 pi5 72.2
+Central 0.15 mu 0.897 a 0.726 b 0.080 ratio 9.08 mean 4.43 pi1 12.7 pi5 83.9
+Southern 0 mu 0.775 a 0.140 b 0.060 ratio 2.33 mean 4.32 pi1 2.0 pi5 58.0
+Southern 0.05 mu 0.794 a 0.228 b 0.060 ratio 3.79 mean 4.10 pi1 13.0 pi5 65.6
+Southern 0.1 mu 0.851 a 0.510 b 0.060 ratio 8.50 mean 4.34 pi1 12.7 pi5 79.2
+Southern 0.15 mu 0.936 a 0.849 b 0.060 ratio 14.14 mean 4.63 pi1 8.4 pi5 90.0
+Northern 0 mu 0.792 a 0.182 b 0.040 ratio 4.55 mean 4.72 pi1 0.2 pi5 78.1
+Northern 0.05 mu 0.815 a 0.296 b 0.040 ratio 7.39 mean 4.44 pi1 7.3 pi5 77.0
+Northern 0.1 mu 0.892 a 0.664 b 0.040 ratio 16.60 mean 4.58 pi1 8.1 pi5 87.0
+Northern 0.15 mu 0.963 a 0.935 b 0.040 ratio 23.38 mean 4.80 pi1 4.8 pi5 94.8
+Kyzylkum 0 mu 0.642 a 0.010 b 0.430 ratio 0.02 mean 1.02 pi1 97.7 pi5 0.0
+Kyzylkum 0.05 mu 0.643 a 0.017 b 0.430 ratio 0.04 mean 1.12 pi1 92.4 pi5 0.7
+Kyzylkum 0.1 mu 0.645 a 0.045 b 0.430 ratio 0.11 mean 1.62 pi1 78.0 pi5 10.3
+Kyzylkum 0.15 mu 0.646 a 0.099 b 0.430 ratio 0.23 mean 2.07 pi1 67.6 pi5 21.8
+two-point 0.70/0.85: weight 0.334 mean 0.8 a 0.2815
+
+== capacity %, released units
+0.75 0.2 [(0.5, 22), (1.01, 45), (1.52, 67)]
+0.75 0.3 [(0.76, 33), (1.52, 67), (2.3, 100)]
+0.75 0.4 [(1.01, 45), (2.04, 89), (3.09, 134)]
+0.8 0.2 [(0.4, 18), (0.81, 36), (1.21, 53)]
+0.8 0.3 [(0.6, 27), (1.21, 53), (1.83, 80)]
+0.8 0.4 [(0.81, 36), (1.63, 71), (2.46, 107)]
+0.85 0.2 [(0.3, 13), (0.6, 27), (0.91, 40)]
+0.85 0.3 [(0.45, 20), (0.91, 40), (1.37, 60)]
+0.85 0.4 [(0.6, 27), (1.21, 53), (1.83, 80)]
+0.9 0.2 [(0.2, 9), (0.4, 18), (0.6, 27)]
+0.9 0.3 [(0.3, 13), (0.6, 27), (0.91, 40)]
+0.9 0.4 [(0.4, 18), (0.81, 36), (1.21, 53)]
+delta* for 5%: [(0.8, 0.4, 0.6), (0.8, 0.3, 0.79), (0.85, 0.4, 0.79), (0.85, 0.3, 1.06)]
+alpha' at .80,.3,.2: 0.8097
+
+== training complex: seat-hours 136000.0 per driver 29.67 | one simulator workplace, h per driver per year 0.371
+
+== test discrimination: mastery at 10% and 90% probability of passing
+20 13 0.482 0.751
+40 26 0.537 0.729
