@@ -111,3 +111,13 @@ alpha' at .80,.3,.2: 0.8097
 == test discrimination: mastery at 10% and 90% probability of passing
 20 13 0.482 0.751
 40 26 0.537 0.729
+
+== training complex, 13 April - 9 October 2026 (180 days)
+drivers and operators 388 of 589; per year 787; implied mean interval 5.8 years
+  tau 3.00: k-, k+, mean, phi [ 0.455  0.782  0.568 12.434]
+  tau 1.32: k-, k+, mean, phi [0.404 0.762 0.481 4.251]
+six simulator workplaces, h per tested worker per year: 2.23
+
+== hypothetical link delta = kappa*(k1-k0)/(1-k0), k0 at T = 10 years, k1 at T = 1 year
+  tau 3.00: k0 0.506 k1 0.829 factor 0.654; kappa for delta 0.1-0.3: 0.15-0.46
+  tau 1.32: k0 0.448 k1 0.711 factor 0.477; kappa for delta 0.1-0.3: 0.21-0.63

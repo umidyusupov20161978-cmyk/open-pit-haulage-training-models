@@ -157,3 +157,16 @@ if __name__ == "__main__":
     for n, m in ((20, 13), (40, 26)):
         g = lambda p: brentq(lambda k: binom.sf(m - 1, n, k) - p, 0.01, 0.99)
         print(n, m, round(g(.1), 3), round(g(.9), 3))
+    print("\n== training complex, 13 April - 9 October 2026 (180 days)")
+    groups = {"haul truck, classroom": 103, "haul truck, simulator": 66, "pickup, simulator": 137,
+              "loader": 44, "bulldozer": 27, "roller": 11}
+    g1 = sum(groups.values()); per_year = g1 * 365 / 180; Tnow = 4583 / per_year
+    print("drivers and operators", g1, "of 589; per year %.0f; implied mean interval %.1f years" % (per_year, Tnow))
+    for tau, ki in ((3, .4), (11 / 12 / np.log(2), .4)):
+        print("  tau %.2f: k-, k+, mean, phi" % tau, np.round(steady(Tnow, tau, .6, ki), 3))
+    print("six simulator workplaces, h per tested worker per year: %.2f" % (6 * 250 * 8 * .85 / 4583))
+    print("\n== hypothetical link delta = kappa*(k1-k0)/(1-k0), k0 at T = 10 years, k1 at T = 1 year")
+    for tau, ki in ((3, .4), (11 / 12 / np.log(2), .4)):
+        k0, k1 = steady(10, tau, .6, ki)[2], steady(1, tau, .6, ki)[2]
+        f = (k1 - k0) / (1 - k0)
+        print("  tau %.2f: k0 %.3f k1 %.3f factor %.3f; kappa for delta 0.1-0.3: %.2f-%.2f" % (tau, k0, k1, f, .1 / f, .3 / f))

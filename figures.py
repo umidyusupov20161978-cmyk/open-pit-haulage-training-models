@@ -44,7 +44,7 @@ a2.set(xlabel="Training interval $T$, years", ylabel="Time at required level $\\
 fig.tight_layout(pad=.3); fig.savefig(f"{out}/fig2.png", dpi=400); plt.close(fig)
 
 # ---- Figure 3: qualification structure
-fig, (a1, a2) = plt.subplots(2, 1, figsize=(W, 3.15))
+fig, (a1, a2) = plt.subplots(2, 1, figsize=(W, 2.85))
 mus = np.linspace(.6, .9, 61)
 def mix_level(mu, sd):
     if sd == 0:
@@ -56,11 +56,11 @@ def mix_level(mu, sd):
 for sd, c, ls in ((0, B, "-"), (.05, O, "--"), (.10, "#6a4ce2", "-.")):
     a1.plot(mus, [mix_level(m, sd) for m in mus], color=c, ls=ls, lw=1.4, label=f"$\\sigma$ = {sd:.2f}" if sd else "$\\sigma$ = 0")
 a1.axvline(neutral(), color=SEC, lw=.8, ls=":"); a1.text(neutral() + .004, 1.05, "$k^*$ = 0.753", fontsize=6.6, color=SEC)
-a1.set(xlabel="Mean mastery level\n(a)", ylabel="Mean stationary level", ylim=(.9, 5.1), xlim=(.6, .9)); a1.legend(loc="upper left")
+a1.set(xlabel="Mean mastery level\n(a)", ylabel="Stationary level", ylim=(.9, 5.1), xlim=(.6, .9)); a1.legend(loc="upper left")
 t = np.arange(0, 11)
 for k, c, m in ((.76, "#84b9f3", "o"), (.80, "#519ced", "s"), (.85, "#2370cd", "^"), (.90, "#0f4a96", "D")):
     P = P_matrix(*ab(k)); p0 = np.eye(K)[0]
     y = [mean_level(p0 @ np.linalg.matrix_power(P, int(i))) for i in t]
     a2.plot(t, y, color=c, marker=m, ms=3, lw=1.3); a2.text(10.2, y[-1], f"$k$ = {k:.2f}", fontsize=6.8, va="center", color=INK, clip_on=False)
-a2.set(xlabel="Years after introduction of the examination\n(b)", ylabel="Mean qualification level", xlim=(0, 10), ylim=(.9, 5.1))
+a2.set(xlabel="Years after introduction of the examination\n(b)", ylabel="Mean level", xlim=(0, 10), ylim=(.9, 5.1))
 fig.tight_layout(pad=.3, h_pad=.8); fig.subplots_adjust(right=.86); fig.savefig(f"{out}/fig3.png", dpi=400); plt.close(fig)
